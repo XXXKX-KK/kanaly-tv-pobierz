@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<channels>
+  <channel site="programtv.onet.pl" site_id="tvp-1-hd-380" lang="pl" xmltv_id="tvp1">TVP1</channel>
+  <channel site="programtv.onet.pl" site_id="tvp-2-hd-145" lang="pl" xmltv_id="tvp2">TVP2</channel>
+  <channel site="programtv.onet.pl" site_id="tvp-info-hd-525" lang="pl" xmltv_id="tvpinfo">TVP Info</channel>
+  <channel site="programtv.onet.pl" site_id="tvp-3-lodz-416" lang="pl" xmltv_id="tvp3lodz">TVP3 Łódź</channel>
+  <channel site="programtv.onet.pl" site_id="polsat-hd-35" lang="pl" xmltv_id="polsat">Polsat</channel>
+  <channel site="programtv.onet.pl" site_id="tvn-hd-98" lang="pl" xmltv_id="tvn">TVN</channel>
+  <channel site="programtv.onet.pl" site_id="tv-4-hd-222" lang="pl" xmltv_id="tv4">TV4</channel>
+  <channel site="programtv.onet.pl" site_id="tv-puls-hd-197" lang="pl" xmltv_id="tvpuls">TV Puls</channel>
+  <channel site="programtv.onet.pl" site_id="puls-2-hd-199" lang="pl" xmltv_id="puls2">Puls 2</channel>
+  <channel site="programtv.onet.pl" site_id="tele-5-hd-147" lang="pl" xmltv_id="tele5">Tele 5</channel>
+  <channel site="programtv.onet.pl" site_id="ttv-624" lang="pl" xmltv_id="ttv">TTV</channel>
+</channels>

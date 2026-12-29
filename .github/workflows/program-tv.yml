@@ -1,0 +1,69 @@
+name: Program TV
+
+on:
+  schedule:
+    # Codziennie rano, 5:23 albo 6:23 czasu polskiego.
+    - cron: "23 4 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/program-tv.yml", "skrypty/**", "kanaly.channels.xml"]
+
+concurrency: program-tv
+
+jobs:
+  pobierz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # Obcy kod działa tu bez prawa zapisu do repo.
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          path: repo
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          repository: iptv-org/epg
+          ref: master
+          path: epg
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --no-audit --no-fund
+        working-directory: epg
+      # Narzędzie otwiera osobną stronę każdego programu, żeby wziąć zdjęcie. Zdjęć nie używamy,
+      # więc to wyłączamy: 22 strony zamiast ponad 900. Gdy ta linijka się zmieni, pobieranie dalej działa, tylko wolniej.
+      - run: sed -i 's/await loadProgramDetails(programUrl)/null/' sites/programtv.onet.pl/programtv.onet.pl.config.js
+        working-directory: epg
+      - run: npm run grab --- --channels=../repo/kanaly.channels.xml --output=guide.xml --days=2 --delay=2000
+        working-directory: epg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: guide
+          path: epg/guide.xml
+          retention-days: 3
+
+  zapisz:
+    needs: pobierz
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: guide
+          path: /tmp/guide
+      - run: python3 skrypty/test_epg.py
+      - run: python3 skrypty/epg.py /tmp/guide/guide.xml epg.json
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add epg.json
+          git commit -m "Program TV $(date -u +%F)"
+          git pull --rebase
+          git push
